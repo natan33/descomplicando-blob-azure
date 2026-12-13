@@ -6,9 +6,11 @@ app = Flask(__name__)
 
 UPLOAD_FOLDER = 'uploads'
 
-ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'csv','xlsx','html'}
+ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'csv','xlsx'}
 
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+# Limite de tamanho por requisição (10 MB)
+app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024
 
 def allowed_file(filename):
     return '.' in filename and \
@@ -46,4 +48,4 @@ def download_file(filename):
 
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0',port=80)
+    app.run(host=os.getenv('HOST', '127.0.0.1'), port=int(os.getenv('PORT', '5000')))

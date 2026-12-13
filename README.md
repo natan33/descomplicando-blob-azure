@@ -94,3 +94,18 @@ if download_result:
 Use o código com cuidado.
 ````
 
+---
+
+## ⚠️ Aviso de segurança
+
+Este é um **exemplo didático**: as rotas `/upload` e `/download` **não têm autenticação**. Não exponha esta aplicação na internet sem adicionar autenticação, validação e limites próprios. Por segurança, extensões executáveis/servíveis como `.html` não são aceitas no upload e há um limite de 10 MB por requisição.
+
+## ⚙️ Variáveis de ambiente
+
+Copie `.env.example` para `.env` e preencha com os dados da sua conta de armazenamento. Nunca versione o `.env` nem chaves reais.
+
+| Variável | Descrição |
+| --- | --- |
+| `CONNECTION_STRING` | Connection string da conta de armazenamento do Azure |
+| `CONTAINER_STRING` | Nome do container de blobs |
+| `HOST` / `PORT` | Endereço local do servidor Flask (padrão `127.0.0.1:5000`) |
